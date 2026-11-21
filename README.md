@@ -1,10 +1,14 @@
-<img src="assets/logo.png" width="112" height="112" alt="Nuthatch logo">
+<img src="assets/logo.png" width="112" height="112" alt="A white-breasted nuthatch climbs headfirst down a diagonal perch.">
 
 # Nuthatch
 
 Wrap a message and preserve a valid scroll position after resizing a terminal. This Blyx workflow framework is part of the command-line tools collection.
 
 After a terminal becomes wider, the old scroll offset can leave an otherwise valid help screen blank. [Python, text wrapping](https://docs.python.org/3/library/textwrap.html)
+
+## Editor extension
+
+Install **RahulChaube.blyx-nuthatch** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-nuthatch-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/nuthatch#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-nuthatch-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-nuthatch-starter-0.1.0.zip)
 
 ## Install and run
 
@@ -84,7 +88,7 @@ This release includes identical copies of both library modules so a tagged clone
 
 ## Verification and contributions
 
-The regression suite in [tests.blyx](tests.blyx) checks the example, boundary cases and invalid inputs. Include a short reproducer and your compiler version in [an issue](https://github.com/Rahulchaube1/blyx-nuthatch/issues). The source is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE). The package artwork uses [Lucide icons](https://lucide.dev/license); see [artwork notices](assets/NOTICE.txt).
+The regression suite in [tests.blyx](tests.blyx) checks the example, boundary cases and invalid inputs. Include a short reproducer and your compiler version in [an issue](https://github.com/Rahulchaube1/blyx-nuthatch/issues). The source is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE). The [artwork notice](assets/NOTICE.txt) records credits for earlier editions.
 
 ## Connect with Rahul Chaube
 
