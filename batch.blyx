@@ -1,0 +1,47 @@
+use std::cli;
+use std::text;
+use std::buffer;
+use nuthatch;
+
+fn batch_numbers(raw: str) -> vector {
+    if raw == "[]" { return []; }
+    let parts = text_split(raw, ",");
+    let mut result = buffer_fill(args_len(parts), 0.0);
+    let mut i = 0;
+    while i < args_len(parts) {
+        let part = args_at(parts, i);
+        if !text_is_number(part) { return []; }
+        result = buffer_set(result, i, text_number(part));
+        i += 1;
+    }
+    result
+}
+
+pub fn nuthatch_batch_header() -> str { "widths\tcolumns\tstart\theight" }
+
+// A leading zero marks success. Nonzero status identifies a recoverable input problem.
+pub fn nuthatch_batch_record(row: str) -> vector {
+    let fields = text_split(row, "\t");
+    if args_len(fields) != 4 { return [-1]; }
+    let raw_widths = text_trim(args_at(fields, 0));
+    let widths = batch_numbers(raw_widths);
+    if len(widths) == 0 && raw_widths != "[]" { return [1]; }
+    let raw_columns = text_trim(args_at(fields, 1));
+    if !text_is_number(raw_columns) { return [2]; }
+    let columns = text_number(raw_columns);
+    let raw_start = text_trim(args_at(fields, 2));
+    if !text_is_number(raw_start) { return [3]; }
+    let start = text_number(raw_start);
+    let raw_height = text_trim(args_at(fields, 3));
+    if !text_is_number(raw_height) { return [4]; }
+    let height = text_number(raw_height);
+    let result = nuthatch_layout(widths, columns, start, height);
+    if len(result) == 0 { return [-2]; }
+    let mut receipt = buffer_fill(len(result) + 1, 0.0);
+    let mut i = 0;
+    while i < len(result) {
+        receipt = buffer_set(receipt, i + 1, at(result, i));
+        i += 1;
+    }
+    receipt
+}

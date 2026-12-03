@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(nuthatch_batch_header());
+    println!(nuthatch_batch_record("4,4,4,4\t6.0\t99.0\t2.0"));
+    println!(nuthatch_batch_record("[]\t8.0\t0.0\t4.0"));
+}
